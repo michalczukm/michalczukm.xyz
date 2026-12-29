@@ -2,16 +2,7 @@
 import PageLayout from "@/layouts/Base";
 import { VIDEOS } from "@/data/talks";
 
-// Group videos by year for better organization
-const videosByYear: Record<number, typeof VIDEOS> = {};
-VIDEOS.forEach((video) => {
-  if (!videosByYear[video.year]) {
-    videosByYear[video.year] = [];
-  }
-  videosByYear[video.year].push(video);
-});
-
-// Sort years in descending order
+const videosByYear = Object.groupBy(VIDEOS, (video) => video.year);
 const sortedYears = Object.keys(videosByYear)
   .map(Number)
   .sort((a, b) => b - a);

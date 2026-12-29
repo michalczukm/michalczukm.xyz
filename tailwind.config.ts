@@ -1,5 +1,5 @@
 import type { Config } from "tailwindcss";
-import { fontFamily } from "tailwindcss/defaultTheme";
+import aspectRatio from "@tailwindcss/aspect-ratio";
 import plugin from "tailwindcss/plugin";
 
 export default {
@@ -26,18 +26,13 @@ export default {
 				accent: "var(--theme-accent)",
 				"accent-2": "var(--theme-accent-2)",
 			},
-			fontFamily: {
-				// Add any custom fonts here
-				sans: [...fontFamily.sans],
-				serif: [...fontFamily.serif],
-			},
 			transitionProperty: {
 				height: "height",
 			},
 		},
 	},
 	plugins: [
-		require("@tailwindcss/aspect-ratio"),
+		aspectRatio,
 		plugin(function ({ addComponents }) {
 			addComponents({
 				".cactus-link": {
