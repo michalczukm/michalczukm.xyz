@@ -1,4 +1,4 @@
-name: Deploy to Cloudflare Pages
+name: Website
 
 on:
   push:
@@ -8,13 +8,13 @@ on:
 
 permissions:
   contents: read
-  pull-requests: write
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
 jobs:
-  build-and-deploy:
+  visual-tests:
+    name: Visual regression tests
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -32,8 +32,42 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Build
-        run: pnpm build
+      - name: Build and compare screenshots
+        run: pnpm test:visual
+
+      - name: Upload visual differences
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: visual-diffs
+          path: test-results/visual/**/*.webp
+          if-no-files-found: ignore
+
+      - name: Save tested site
+        uses: actions/upload-artifact@v7
+        with:
+          name: site
+          path: dist/
+          if-no-files-found: error
+
+  deploy:
+    name: Deploy to Cloudflare Pages
+    needs: visual-tests
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - name: Download tested site
+        uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: dist/
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
 
       - name: Deploy to Cloudflare Pages
         id: deploy
@@ -41,7 +75,7 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy dist --project-name=michalczukm-xyz --branch=${{ github.head_ref || github.ref_name }}
+          command: pages deploy dist --project-name=michalczukm-xyz --branch=${{ github.head_ref || github.ref_name }} --commit-hash=${{ github.sha }}
 
       - name: Comment preview URL on PR
         if: github.event_name == 'pull_request'

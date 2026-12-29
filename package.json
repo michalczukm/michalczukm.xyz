@@ -8,6 +8,7 @@
 		"sync": "astro sync",
 		"check": "astro check",
 		"build": "astro build",
+		"test:visual": "pnpm build && sh tests/visual.sh",
 		"preview": "astro preview",
 		"format": "prettier -w --plugin-search-dir=. --cache ."
 	},
@@ -15,6 +16,7 @@
 		"@astrojs/mdx": "^2.3.1",
 		"@astrojs/sitemap": "^3.1.4",
 		"@astrojs/tailwind": "5.1.0",
+		"@playwright/test": "1.66.1",
 		"@resvg/resvg-js": "^2.4.1",
 		"@tailwindcss/aspect-ratio": "^0.4.2",
 		"@tailwindcss/typography": "^0.5.8",
