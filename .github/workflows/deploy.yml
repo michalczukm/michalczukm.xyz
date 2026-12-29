@@ -40,7 +40,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: visual-diffs
-          path: test-results/**/*.png
+          path: test-results/visual/**/*.webp
           if-no-files-found: ignore
 
       - name: Deploy to Cloudflare Pages

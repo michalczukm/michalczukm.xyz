@@ -50,7 +50,7 @@ for (const [device, viewport] of Object.entries(viewports)) {
 			for (const [name, path] of Object.entries(pages)) {
 				test(name, async ({ page }) => {
 					await openPage(page, path);
-					await expect(page).toHaveScreenshot(`${name}-${device}-${colorScheme}.png`, {
+					await expect(page).toHaveScreenshot(`${name}-${device}-${colorScheme}.webp`, {
 						fullPage: true,
 					});
 				});
