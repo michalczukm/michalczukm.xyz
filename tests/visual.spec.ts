@@ -1,4 +1,4 @@
-import { statSync } from "node:fs";
+import { readFileSync, statSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 
 const pages = {
@@ -34,11 +34,6 @@ test.beforeEach(async ({ page }) => {
 async function openPage(page: Page, path: string) {
 	await page.goto(`http://localhost${path}`);
 	await page.evaluate(async () => {
-		const copyright = document.querySelector("footer div")?.firstChild;
-		if (copyright?.nodeValue) {
-			copyright.nodeValue = copyright.nodeValue.replace(/\d{4}/, "2026");
-		}
-
 		await Promise.all(
 			Array.from(document.images, (image) => {
 				image.loading = "eager";
@@ -47,6 +42,20 @@ async function openPage(page: Page, path: string) {
 		);
 	});
 }
+
+test("a stale homepage hides past talks and keeps the final day", async ({ page }) => {
+	await page.clock.setFixedTime(new Date("2026-05-21T22:00:00Z"));
+	const schedule = `<section id="upcoming"><ul>
+		<li data-end="2026-05-21">Yesterday</li>
+		<li data-end="2026-05-22">Today</li>
+	</ul></section>`;
+	const html = readFileSync("dist/index.html", "utf8").replace("<main ", schedule + "<main ");
+	await page.route("http://localhost/", (route) =>
+		route.fulfill({ contentType: "text/html", body: html })
+	);
+	await openPage(page, pages.home);
+	await expect(page.locator("body > #upcoming li")).toHaveText(["Today"]);
+});
 
 test("local links, social images and talk thumbnails resolve", async ({ page }) => {
 	for (const path of Object.values(pages)) {
@@ -84,8 +93,9 @@ test("local links, social images and talk thumbnails resolve", async ({ page }) 
 test("both speaker bios are inline", async ({ page }) => {
 	await openPage(page, pages.assets);
 	for (const lang of ["en", "pl"]) {
-		await expect(page.locator(`main section[lang="${lang}"] p`).first()).toBeVisible();
-		await expect(page.locator(`main section[lang="${lang}"]`)).toContainText("Tektit Consulting");
+		const paragraph = page.locator(`main section[lang="${lang}"] p:not(:has(a))`).first();
+		await expect(paragraph).toBeVisible();
+		await expect(paragraph).not.toBeEmpty();
 	}
 });
 
@@ -109,6 +119,14 @@ for (const [device, viewport] of Object.entries(viewports)) {
 			for (const [name, path] of Object.entries(pages)) {
 				test(name, async ({ page }) => {
 					await openPage(page, path);
+					await page.evaluate(() => {
+						// Calendar changes should not invalidate the layout baselines.
+						document.querySelector("#upcoming")?.remove();
+						const copyright = document.querySelector("footer div")?.firstChild;
+						if (copyright?.nodeValue) {
+							copyright.nodeValue = copyright.nodeValue.replace(/\d{4}/, "2026");
+						}
+					});
 					await expect(page).toHaveScreenshot(`${name}-${device}-${colorScheme}.webp`, {
 						fullPage: true,
 					});

@@ -267,7 +267,7 @@ const dates = new Intl.DateTimeFormat("pl-PL", {
 					</div>
 					<ul class="flex flex-col gap-2 [&>li:nth-child(n+4)]:hidden">
 						{upcomingEvents.map((event) => (
-							<li data-end={event.dateTo ?? event.dateFrom}>
+							<li data-end={event.dateTo}>
 								<a
 									href={event.url}
 									target="_blank"
@@ -279,7 +279,7 @@ const dates = new Intl.DateTimeFormat("pl-PL", {
 											<span class="tabular-nums shrink-0 text-[11px] font-medium text-textColor opacity-50 sm:text-xs">
 												{dates.formatRange(
 													new Date(event.dateFrom),
-													new Date(event.dateTo ?? event.dateFrom)
+													new Date(event.dateTo)
 												)}
 											</span>
 											<span class="truncate text-sm font-semibold text-accent-2 transition-colors duration-200 group-hover:text-link motion-reduce:transition-none">

@@ -24,7 +24,7 @@ The workflow in [deploy.yml](.github/workflows/deploy.yml) runs the same checks 
 
 ## Visual regression tests
 
-`pnpm test:visual` builds the site and checks all five pages in Chromium at desktop and mobile sizes, in light and dark mode. Docker pulls the matching Linux Playwright image on first use. The browser runs offline against `dist/`, with fixed YouTube thumbnail placeholders and a fixed copyright year.
+`pnpm test:visual` builds the site and checks all five pages in Chromium at desktop and mobile sizes, in light and dark mode. Docker pulls the matching Linux Playwright image on first use. The browser runs offline against `dist/` with fixed YouTube thumbnail placeholders. Screenshots use a fixed copyright year and omit the time-sensitive schedule. Separate tests check expiry at midnight in Warsaw.
 
 Review failures in `test-results/visual/` or download the `visual-diffs` artifact from GitHub Actions.
 For intentional changes, run `pnpm test:visual --update-snapshots`, review the changed lossless WebP images in `tests/visual.spec.ts-snapshots/`, and commit them with the change.

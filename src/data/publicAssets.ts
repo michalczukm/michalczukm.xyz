@@ -11,6 +11,12 @@ const CONTENT_TYPES: Record<string, string> = {
 	".webp": "image/webp",
 };
 
+export function assetRoute(name: string) {
+	// Astro treats URL delimiters as syntax even in static route parameters.
+	const file = name.replace(/[~#?%:\\]/g, (c) => "~" + c.charCodeAt(0).toString(16));
+	return { file, href: `/assets/${encodeURI(file)}` };
+}
+
 export async function listPublicAssets() {
 	const directory = join(process.cwd(), "src/assets");
 	const entries = await readdir(directory, { withFileTypes: true });
@@ -22,9 +28,7 @@ export async function listPublicAssets() {
 		if (!entry.isFile() || !contentType) continue;
 		const path = join(directory, name);
 		const { size } = await stat(path);
-		// Astro treats URL delimiters as syntax even in static route parameters.
-		const file = name.replace(/[~#?%:]/g, (c) => "~" + c.charCodeAt(0).toString(16));
-		assets.push({ name, file, path, size, extension, contentType });
+		assets.push({ name, path, size, extension, contentType, ...assetRoute(name) });
 	}
 	return assets.sort((a, b) => a.name.localeCompare(b.name));
 }

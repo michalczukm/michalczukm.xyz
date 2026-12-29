@@ -35,7 +35,8 @@ export function warsawDate(now = new Date()) {
 export function upcomingTalks(events: UpcomingEvent[], now = new Date()) {
 	const today = warsawDate(now);
 	return events
-		.filter((event) => (event.dateTo ?? event.dateFrom) >= today)
+		.map((event) => ({ ...event, dateTo: event.dateTo ?? event.dateFrom }))
+		.filter((event) => event.dateTo >= today)
 		.sort((a, b) => a.dateFrom.localeCompare(b.dateFrom));
 }
 

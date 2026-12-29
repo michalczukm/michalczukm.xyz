@@ -4,16 +4,16 @@ import { getImage } from "astro:assets";
 import PageLayout from "@/layouts/Base";
 import { listPublicAssets, formatBytes } from "@/data/publicAssets";
 
-const photos = import.meta.glob<ImageMetadata>("/src/assets/*.{avif,jpg,jpeg,png,webp}", {
-	import: "default",
-	caseSensitive: false,
-});
+// Vite interprets a question mark in a filename as an import query.
+const photos = import.meta.glob<ImageMetadata>(
+	["/src/assets/*.{avif,jpg,jpeg,png,webp}", "!/src/assets/*[?]*"],
+	{ import: "default", caseSensitive: false }
+);
 const assets = await Promise.all(
 	(await listPublicAssets()).map(async (asset) => {
-		const href = `/assets/${encodeURIComponent(asset.file)}`;
 		const photo = photos[`/src/assets/${asset.name}`];
-		const preview = photo ? (await getImage({ src: await photo(), width: 96 })).src : href;
-		return { ...asset, href, preview };
+		const preview = photo ? (await getImage({ src: await photo(), width: 96 })).src : asset.href;
+		return { ...asset, preview };
 	})
 );
 ---
