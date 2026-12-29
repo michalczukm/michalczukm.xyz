@@ -137,15 +137,14 @@ const otherProjects = [
                 target="_blank"
                 rel="noopener noreferrer"
                 class="block"
-                aria-label={`Watch: ${video.title}`}
+                aria-label={`Watch: ${video.title} (${video.event})`}
               >
-                <div class="relative mb-4 overflow-hidden rounded-md bg-textColor/5">
+                <div class="aspect-w-16 aspect-h-9 mb-4 overflow-hidden rounded-md bg-black">
                   <img
-                    src={getVideoThumbnail(video.url)}
+                    src={video.thumbnailUrl ?? getVideoThumbnail(video.url)}
                     alt={`Thumbnail for: ${video.title}`}
-                    class="aspect-video w-full object-cover transition-transform duration-200 group-hover:scale-105"
+                    class="object-contain transition-transform duration-200 group-hover:scale-105"
                     loading="lazy"
-
                   />
 
                   <!-- Play icon overlay -->

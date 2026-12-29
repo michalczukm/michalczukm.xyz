@@ -6,17 +6,38 @@ const assets = await listPublicAssets();
 ---
 
 <PageLayout
-	meta={{ title: "Assets", description: "Publicly available image assets.", noindex: true }}
+	meta={{
+		title: "Assets",
+		description: "Speaker bios and images for Michał Michalczuk.",
+		noindex: true,
+	}}
 >
 	<div class="flex flex-col gap-8">
-		<section>
-			<h1 class="mb-2 text-2xl font-bold text-accent-2">Assets</h1>
-			<p class="text-sm text-textColor opacity-80">
-				Original, unoptimized files served from <code class="text-accent">/assets/</code>.
+		<h1 class="text-2xl font-bold text-accent-2">Assets</h1>
+
+		<section lang="en" class="space-y-3 leading-relaxed">
+			<h2 class="text-base font-semibold text-accent">English bio</h2>
+			<p>Poland, Gdańsk</p>
+			<p>Senior Software Engineer and consultant at Tektit Consulting. IT trainer.</p>
+			<p>
+				He talks and records content on front-end, node.js, AI and web development topics.
+				Co-organizer of meet.js Gdańsk meetup. Talking head at variant video formats by JustJoin.it
 			</p>
+			<p>👉 <a class="cactus-link" href="https://michalczukm.xyz/">michalczukm.xyz</a></p>
 		</section>
 
-		<section aria-label="Asset list">
+		<section lang="pl" class="space-y-3 leading-relaxed">
+			<h2 class="text-base font-semibold text-accent">Bio po polsku</h2>
+			<p>Senior Software Engineer i konsultant w Tektit Consulting, IT trainer.</p>
+			<p>
+				Gada, występuje i nagrywa o rzeczach związanych z node.js, AI i webdev. Współorganizator
+				meet.js Gdańsk. Współprowadzi różne i podłużne video formaty z JustJoin.it
+			</p>
+			<p>👉 <a class="cactus-link" href="https://michalczukm.xyz/">https://michalczukm.xyz/</a></p>
+		</section>
+
+		<section aria-labelledby="images-heading">
+			<h2 id="images-heading" class="mb-3 text-base font-semibold text-accent">Images</h2>
 			<ul class="flex flex-col gap-3">
 				{
 					assets.map((asset) => (

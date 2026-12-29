@@ -45,12 +45,23 @@ export interface Video {
 
 export const VIDEOS: Video[] = [
 	{
+		id: "infoshare-2026-ai-agent",
+		title: "Your AI Agent is just a while loop with an API call. Let me prove it.",
+		event: "InfoShare 2026",
+		year: 2026,
+		language: "EN",
+		url: "https://infoshare.pl/speeches/your-ai-agent-is-just-a-while-loop-with-an-api-call-let-me-prove-it-o3096gc219-one.html",
+		thumbnailUrl: "/thumbnails/infoshare-2026.webp",
+		type: "conference",
+	},
+	{
 		id: "wearedevelopers-2026-online",
 		title: "Your AI Agent is just a while loop with an API call. Let me prove it.",
 		event: "WeAreDevelopers Online 2026",
 		year: 2026,
 		language: "EN",
 		url: "https://www.wearedevelopers.com/en/videos/1988/your-ai-agent-is-just-a-while-loop-with-an-api-call-let-me-prove-it",
+		thumbnailUrl: "/thumbnails/wearedevelopers-2026.jpg",
 		type: "conference",
 	},
 	{
@@ -78,6 +89,7 @@ export const VIDEOS: Video[] = [
 		year: 2024,
 		language: "EN",
 		url: "https://portal.gitnation.org/contents/from-senior-developer-to-manager-and-back-the-journey-of-returning-to-coding-2248",
+		thumbnailUrl: "/thumbnails/c3-dev-festival-2024.png",
 		type: "conference",
 	},
 	{
@@ -105,6 +117,7 @@ export const VIDEOS: Video[] = [
 		year: 2024,
 		language: "EN",
 		url: "https://infoshare.pl/recordings/next-js-is-my-main-web-server-for-all-apis-and-i-like-it-o2580gc201-one.html",
+		thumbnailUrl: "/thumbnails/infoshare-2024.webp",
 		type: "conference",
 	},
 	{
@@ -114,6 +127,7 @@ export const VIDEOS: Video[] = [
 		year: 2023,
 		language: "PL",
 		url: "https://infoshare.pl/recordings/template-literal-types-po-co-to-komu-na-co-to-komu-o2222gc191-one.html",
+		thumbnailUrl: "/thumbnails/infoshare-2023.webp",
 		type: "conference",
 	},
 	{
