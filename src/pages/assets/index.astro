@@ -1,8 +1,21 @@
 ---
+import type { ImageMetadata } from "astro";
+import { getImage } from "astro:assets";
 import PageLayout from "@/layouts/Base";
 import { listPublicAssets, formatBytes } from "@/data/publicAssets";
 
-const assets = await listPublicAssets();
+// Vite interprets a question mark in a filename as an import query.
+const photos = import.meta.glob<ImageMetadata>(
+	["/src/assets/*.{avif,jpg,jpeg,png,webp}", "!/src/assets/*[?]*"],
+	{ import: "default", caseSensitive: false }
+);
+const assets = await Promise.all(
+	(await listPublicAssets()).map(async (asset) => {
+		const photo = photos[`/src/assets/${asset.name}`];
+		const preview = photo ? (await getImage({ src: await photo(), width: 96 })).src : asset.href;
+		return { ...asset, preview };
+	})
+);
 ---
 
 <PageLayout
@@ -43,11 +56,13 @@ const assets = await listPublicAssets();
 					assets.map((asset) => (
 						<li>
 							<a
-								href={`/assets/${asset.name}`}
+								href={asset.href}
 								class="border-textColor/10 hover:border-link/40 hover:bg-link/5 group flex items-center gap-4 rounded-lg border bg-bgColor p-4 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-link motion-reduce:transition-none"
 							>
 								<img
-									src={`/assets/${asset.name}`}
+									src={asset.preview}
+									width="48"
+									height="48"
 									alt=""
 									loading="lazy"
 									decoding="async"

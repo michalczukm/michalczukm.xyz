@@ -1,19 +1,20 @@
+import { readFile } from "node:fs/promises";
 import type { APIRoute, GetStaticPaths } from "astro";
-import { listPublicAssets, readPublicAsset } from "@/data/publicAssets";
+import { listPublicAssets } from "@/data/publicAssets";
 
-export const getStaticPaths: GetStaticPaths = async () => {
+export const getStaticPaths = (async () => {
 	const assets = await listPublicAssets();
-	return assets.map((asset) => ({
-		params: { file: asset.name },
-		props: { contentType: asset.contentType },
+	return assets.map(({ file, path, contentType }) => ({
+		params: { file },
+		props: { path, contentType },
 	}));
-};
+}) satisfies GetStaticPaths;
 
-export const GET: APIRoute = async ({ params, props }) => {
-	const body = await readPublicAsset(params.file!);
+export const GET: APIRoute = async ({ props }) => {
+	const body = await readFile(props.path);
 	return new Response(body, {
 		headers: {
-			"Content-Type": props.contentType as string,
+			"Content-Type": props.contentType,
 			"Cache-Control": "public, max-age=3600",
 		},
 	});

@@ -1,17 +1,9 @@
 ---
 import PageLayout from "@/layouts/Base";
+import { SOCIAL_LINKS } from "@/data/constants";
 import { VIDEOS } from "@/data/talks";
 
-// Group videos by year for better organization
-const videosByYear: Record<number, typeof VIDEOS> = {};
-VIDEOS.forEach((video) => {
-  if (!videosByYear[video.year]) {
-    videosByYear[video.year] = [];
-  }
-  videosByYear[video.year].push(video);
-});
-
-// Sort years in descending order
+const videosByYear = Object.groupBy(VIDEOS, (video) => video.year);
 const sortedYears = Object.keys(videosByYear)
   .map(Number)
   .sort((a, b) => b - a);
@@ -280,28 +272,8 @@ const otherProjects = [
       <p class="text-sm text-textColor/80">
         Interested in having me speak at your event? I love sharing knowledge about software development,
         teams, TypeScript, and modern web technologies.
-        <a href="mailto:michal@michalczukm.xyz" class="cactus-link font-medium">Get in touch!</a>
+        <a href={`mailto:${SOCIAL_LINKS.email}`} class="cactus-link font-medium">Get in touch!</a>
       </p>
     </div>
   </section>
 </PageLayout>
-
-<style>
-  /* Custom scrollbar for better mobile experience */
-  .overflow-x-auto::-webkit-scrollbar {
-    height: 6px;
-  }
-
-  .overflow-x-auto::-webkit-scrollbar-track {
-    background: var(--theme-bg);
-  }
-
-  .overflow-x-auto::-webkit-scrollbar-thumb {
-    background: var(--theme-accent);
-    border-radius: 3px;
-  }
-
-  .overflow-x-auto::-webkit-scrollbar-thumb:hover {
-    background: var(--theme-link);
-  }
-</style>

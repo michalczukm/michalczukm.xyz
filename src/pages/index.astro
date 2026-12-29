@@ -4,11 +4,15 @@ import SocialList from "@/components/SocialList";
 import michalczukmPhoto from "../assets/michalczukm-promo.png";
 import { Image } from "astro:assets";
 import { SOCIAL_LINKS } from "@/data/constants";
-import { UPCOMING_EVENTS } from "@/data/talks";
+import { UPCOMING_EVENTS, upcomingTalks } from "@/data/talks";
 
-const oneMonthAgo = new Date();
-oneMonthAgo.setMonth(oneMonthAgo.getMonth() - 1);
-const upcomingEvents = UPCOMING_EVENTS.filter((e) => e.dateFrom >= oneMonthAgo).slice(0, 3);
+const upcomingEvents = upcomingTalks(UPCOMING_EVENTS);
+const dates = new Intl.DateTimeFormat("pl-PL", {
+	timeZone: "UTC",
+	year: "numeric",
+	month: "2-digit",
+	day: "2-digit",
+});
 ---
 
 <PageLayout meta={{ title: "Home" }}>
@@ -21,14 +25,13 @@ const upcomingEvents = UPCOMING_EVENTS.filter((e) => e.dateFrom >= oneMonthAgo).
 					src={michalczukmPhoto}
 					alt="Michał Michalczuk"
 					width={96}
-					height={96}
 					fetchpriority="high"
 				/>
 			</div>
 			<div class="flex flex-col gap-1 sm:gap-2">
 				<h1
 					id="hero-heading"
-					class="text-balance text-xl font-bold leading-tight text-accent-2 sm:text-3xl"
+					class="text-xl font-bold leading-tight text-accent-2 sm:text-3xl"
 				>
 					Full-Stack Engineer &amp;&nbsp;IT Trainer
 				</h1>
@@ -99,7 +102,7 @@ const upcomingEvents = UPCOMING_EVENTS.filter((e) => e.dateFrom >= oneMonthAgo).
 
 			<!-- Talks -->
 			<a
-				href="/talks"
+				href="/talks/"
 				class="border-textColor/10 hover:border-link/40 hover:bg-link/5 group flex flex-col gap-1 rounded-lg border bg-bgColor p-3 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-link motion-reduce:transition-none sm:p-4"
 				aria-label="Selected conference talks"
 			>
@@ -231,76 +234,80 @@ const upcomingEvents = UPCOMING_EVENTS.filter((e) => e.dateFrom >= oneMonthAgo).
 		<!-- Upcoming events -->
 		{
 			upcomingEvents.length > 0 && (
-				<>
-					<hr class="border-dashed border-textColor opacity-20" />
-					<section aria-labelledby="upcoming-heading">
-						<div class="mb-2 flex items-center gap-2">
-							<svg
-								aria-hidden="true"
-								xmlns="http://www.w3.org/2000/svg"
-								class="h-4 w-4 shrink-0 opacity-60"
-								viewBox="0 0 24 24"
-								stroke-width="1.5"
-								stroke="currentColor"
-								fill="none"
-								stroke-linecap="round"
-								stroke-linejoin="round"
-							>
-								<path d="M4 5m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z" />
-								<path d="M16 3l0 4" />
-								<path d="M8 3l0 4" />
-								<path d="M4 11l16 0" />
-								<path d="M8 15h2v2h-2z" />
-							</svg>
-							<h2
-								id="upcoming-heading"
-								class="text-[10px] font-semibold uppercase tracking-wider text-accent opacity-70 sm:text-xs"
-							>
-								Upcoming talks
-							</h2>
-						</div>
-						<ul class="flex flex-col gap-2">
-							{upcomingEvents.map((event) => (
-								<li>
-									<a
-										href={event.url}
-										target="_blank"
-										rel="noopener noreferrer"
-										class="border-textColor/10 hover:border-link/40 hover:bg-link/5 group flex items-start gap-3 rounded-lg border bg-bgColor p-3 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-link motion-reduce:transition-none"
-									>
-										<div class="flex min-w-0 flex-1 flex-col gap-1">
-											<div class="flex items-baseline gap-2">
-												<span class="tabular-nums shrink-0 text-[11px] font-medium text-textColor opacity-50 sm:text-xs">
-													{event.dateDisplay}
-												</span>
-												<span class="truncate text-sm font-semibold text-accent-2 transition-colors duration-200 group-hover:text-link motion-reduce:transition-none">
-													{event.name}
-												</span>
-											</div>
-											<span class="line-clamp-2 text-xs text-textColor opacity-60">
-												{event.talkTitle}
+				<section
+					id="upcoming"
+					aria-labelledby="upcoming-heading"
+					class="border-t border-dashed border-textColor/20 pt-3"
+				>
+					<div class="mb-2 flex items-center gap-2">
+						<svg
+							aria-hidden="true"
+							xmlns="http://www.w3.org/2000/svg"
+							class="h-4 w-4 shrink-0 opacity-60"
+							viewBox="0 0 24 24"
+							stroke-width="1.5"
+							stroke="currentColor"
+							fill="none"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+						>
+							<path d="M4 5m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z" />
+							<path d="M16 3l0 4" />
+							<path d="M8 3l0 4" />
+							<path d="M4 11l16 0" />
+							<path d="M8 15h2v2h-2z" />
+						</svg>
+						<h2
+							id="upcoming-heading"
+							class="text-[10px] font-semibold uppercase tracking-wider text-accent opacity-70 sm:text-xs"
+						>
+							Upcoming talks
+						</h2>
+					</div>
+					<ul class="flex flex-col gap-2 [&>li:nth-child(n+4)]:hidden">
+						{upcomingEvents.map((event) => (
+							<li data-end={event.dateTo}>
+								<a
+									href={event.url}
+									target="_blank"
+									rel="noopener noreferrer"
+									class="border-textColor/10 hover:border-link/40 hover:bg-link/5 group flex items-start gap-3 rounded-lg border bg-bgColor p-3 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-link motion-reduce:transition-none"
+								>
+									<div class="flex min-w-0 flex-1 flex-col gap-1">
+										<div class="flex items-baseline gap-2">
+											<span class="tabular-nums shrink-0 text-[11px] font-medium text-textColor opacity-50 sm:text-xs">
+												{dates.formatRange(
+													new Date(event.dateFrom),
+													new Date(event.dateTo)
+												)}
+											</span>
+											<span class="truncate text-sm font-semibold text-accent-2 transition-colors duration-200 group-hover:text-link motion-reduce:transition-none">
+												{event.name}
 											</span>
 										</div>
-										<svg
-											aria-hidden="true"
-											xmlns="http://www.w3.org/2000/svg"
-											class="mt-0.5 h-3.5 w-3.5 shrink-0 opacity-30 transition-opacity group-hover:opacity-60"
-											viewBox="0 0 24 24"
-											stroke-width="2"
-											stroke="currentColor"
-											fill="none"
-											stroke-linecap="round"
-											stroke-linejoin="round"
-										>
-											<path d="M17 7l-10 10" />
-											<path d="M8 7l9 0l0 9" />
-										</svg>
-									</a>
-								</li>
-							))}
-						</ul>
-					</section>
-				</>
+										<span class="line-clamp-2 text-xs text-textColor opacity-60">
+											{event.talkTitle}
+										</span>
+									</div>
+									<svg
+										aria-hidden="true"
+										xmlns="http://www.w3.org/2000/svg"
+										class="mt-0.5 h-3.5 w-3.5 shrink-0 opacity-30 transition-opacity group-hover:opacity-60"
+										viewBox="0 0 24 24"
+										stroke-width="2"
+										stroke="currentColor"
+										fill="none"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+									>
+										<path d="M17 7l-10 10" />
+										<path d="M8 7l9 0l0 9" />
+									</svg>
+								</a>
+							</li>
+						))}
+					</ul>
+				</section>
 			)
 		}
 
@@ -313,3 +320,16 @@ const upcomingEvents = UPCOMING_EVENTS.filter((e) => e.dateFrom >= oneMonthAgo).
 		</section>
 	</div>
 </PageLayout>
+
+<script>
+	import { warsawDate } from "@/data/talks";
+
+	const upcoming = document.getElementById("upcoming");
+	if (upcoming) {
+		const today = warsawDate();
+		for (const item of upcoming.querySelectorAll("li[data-end]")) {
+			if (item.getAttribute("data-end")! < today) item.remove();
+		}
+		if (!upcoming.querySelector("li")) upcoming.remove();
+	}
+</script>

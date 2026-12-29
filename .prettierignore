@@ -30,3 +30,6 @@ coverage
 
 pnpm-lock.yaml
 dist
+.astro/
+.scratch/
+test-results/

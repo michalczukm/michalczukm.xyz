@@ -9,20 +9,12 @@ interface Props {
 	meta: SiteMeta;
 }
 
-const {
-	meta: { title, description = siteConfig.description, ogImage, articleDate, noindex },
-} = Astro.props;
+const { meta } = Astro.props;
 ---
 
 <html lang={siteConfig.lang}>
 	<head>
-		<BaseHead
-			title={title}
-			description={description}
-			ogImage={ogImage}
-			articleDate={articleDate}
-			noindex={noindex}
-		/>
+		<BaseHead {...meta} />
 		<script define:vars={{ siteConfig }}>
 			const root = document.documentElement;
 			const colorThemeMetaTag = document.querySelector("meta[name='theme-color']");
