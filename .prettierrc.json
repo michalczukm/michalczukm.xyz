@@ -2,5 +2,6 @@
 	"printWidth": 100,
 	"useTabs": true,
 	"trailingComma": "es5",
+	"tailwindStylesheet": "./src/styles/global.css",
 	"plugins": ["prettier-plugin-astro", "prettier-plugin-tailwindcss"]
 }

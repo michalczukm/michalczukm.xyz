@@ -31,11 +31,11 @@ const dates = new Intl.DateTimeFormat("pl-PL", {
 			<div class="flex flex-col gap-1 sm:gap-2">
 				<h1
 					id="hero-heading"
-					class="text-xl font-bold leading-tight text-accent-2 sm:text-3xl"
+					class="text-xl font-bold text-accent-2 max-sm:leading-tight sm:text-3xl"
 				>
 					Full-Stack Engineer &amp;&nbsp;IT Trainer
 				</h1>
-				<p class="text-xs leading-relaxed text-textColor opacity-80 sm:text-sm">
+				<p class="text-xs text-body opacity-80 max-sm:leading-relaxed sm:text-sm">
 					Senior Software Engineer at{" "}
 					<a
 						href="https://www.tektitconsulting.com/"
@@ -49,7 +49,7 @@ const dates = new Intl.DateTimeFormat("pl-PL", {
 		</section>
 
 		<!-- Divider -->
-		<hr class="border-dashed border-textColor opacity-20" />
+		<hr class="border-dashed border-body opacity-20" />
 
 		<!-- Cards grid — always 2x2 -->
 		<section aria-label="Highlights" class="grid grid-cols-2 gap-3">
@@ -58,7 +58,7 @@ const dates = new Intl.DateTimeFormat("pl-PL", {
 				href={SOCIAL_LINKS.youtube}
 				target="_blank"
 				rel="noopener noreferrer"
-				class="border-textColor/10 hover:border-link/40 hover:bg-link/5 group relative flex min-h-[7rem] overflow-hidden rounded-lg border bg-bgColor p-3 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-link motion-reduce:transition-none sm:p-4"
+				class="border-divider group relative flex min-h-[7rem] overflow-hidden rounded-lg border bg-page p-3 transition-colors duration-200 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-link motion-reduce:transition-none sm:p-4"
 				aria-label="DRAMA-devs YouTube channel"
 			>
 				<!-- text content -->
@@ -91,10 +91,10 @@ const dates = new Intl.DateTimeFormat("pl-PL", {
 					>
 						DRAMA-devs
 					</p>
-					<p class="hidden text-xs leading-relaxed text-textColor opacity-60 sm:block">
+					<p class="hidden text-xs leading-relaxed text-body opacity-60 sm:block">
 						Co-host. Web, architecture, drama — with JustJoin&nbsp;It.
 					</p>
-					<p class="text-[11px] leading-relaxed text-textColor opacity-60 sm:hidden">
+					<p class="text-[11px] leading-relaxed text-body opacity-60 sm:hidden">
 						Co-host with JustJoin&nbsp;It.
 					</p>
 				</div>
@@ -103,7 +103,7 @@ const dates = new Intl.DateTimeFormat("pl-PL", {
 			<!-- Talks -->
 			<a
 				href="/talks/"
-				class="border-textColor/10 hover:border-link/40 hover:bg-link/5 group flex flex-col gap-1 rounded-lg border bg-bgColor p-3 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-link motion-reduce:transition-none sm:p-4"
+				class="border-divider group flex flex-col gap-1 rounded-lg border bg-page p-3 transition-colors duration-200 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-link motion-reduce:transition-none sm:p-4"
 				aria-label="Selected conference talks"
 			>
 				<div class="flex items-center gap-1.5">
@@ -134,10 +134,10 @@ const dates = new Intl.DateTimeFormat("pl-PL", {
 				>
 					Selected Talks
 				</p>
-				<p class="hidden text-xs leading-relaxed text-textColor opacity-60 sm:block">
+				<p class="hidden text-xs leading-relaxed text-body opacity-60 sm:block">
 					Conferences &amp; meetups on web, Node.js, and AI.
 				</p>
-				<p class="text-[11px] leading-relaxed text-textColor opacity-60 sm:hidden">
+				<p class="text-[11px] leading-relaxed text-body opacity-60 sm:hidden">
 					Conferences &amp; meetups.
 				</p>
 			</a>
@@ -147,7 +147,7 @@ const dates = new Intl.DateTimeFormat("pl-PL", {
 				href="https://www.meetup.com/gdansk-typescript/"
 				target="_blank"
 				rel="noopener noreferrer"
-				class="border-textColor/10 hover:border-link/40 hover:bg-link/5 group flex flex-col gap-1 rounded-lg border bg-bgColor p-3 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-link motion-reduce:transition-none sm:p-4"
+				class="border-divider group flex flex-col gap-1 rounded-lg border bg-page p-3 transition-colors duration-200 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-link motion-reduce:transition-none sm:p-4"
 				aria-label="Meet.js Gdańsk meetup group"
 			>
 				<div class="flex items-center gap-1.5">
@@ -179,10 +179,10 @@ const dates = new Intl.DateTimeFormat("pl-PL", {
 				>
 					Meet.js Gdańsk
 				</p>
-				<p class="hidden text-xs leading-relaxed text-textColor opacity-60 sm:block">
+				<p class="hidden text-xs leading-relaxed text-body opacity-60 sm:block">
 					Co-organizer. TypeScript &amp; web dev meetup.
 				</p>
-				<p class="text-[11px] leading-relaxed text-textColor opacity-60 sm:hidden">Co-organizer.</p>
+				<p class="text-[11px] leading-relaxed text-body opacity-60 sm:hidden">Co-organizer.</p>
 			</a>
 
 			<!-- Gabinet Wieczorynka -->
@@ -190,7 +190,7 @@ const dates = new Intl.DateTimeFormat("pl-PL", {
 				href="https://gabinet-wieczorynka.pl"
 				target="_blank"
 				rel="noopener noreferrer"
-				class="border-textColor/10 hover:border-link/40 hover:bg-link/5 group flex flex-col gap-1 rounded-lg border bg-bgColor p-3 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-link motion-reduce:transition-none sm:p-4"
+				class="border-divider group flex flex-col gap-1 rounded-lg border bg-page p-3 transition-colors duration-200 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-link motion-reduce:transition-none sm:p-4"
 				aria-label="Gabinet Lekarski Wieczorynka"
 			>
 				<div class="flex items-center gap-1.5">
@@ -222,10 +222,10 @@ const dates = new Intl.DateTimeFormat("pl-PL", {
 				>
 					Gabinet Wieczorynka
 				</p>
-				<p class="hidden text-xs leading-relaxed text-textColor opacity-60 sm:block">
+				<p class="hidden text-xs leading-relaxed text-body opacity-60 sm:block">
 					Our medical practice.
 				</p>
-				<p class="text-[11px] leading-relaxed text-textColor opacity-60 sm:hidden">
+				<p class="text-[11px] leading-relaxed text-body opacity-60 sm:hidden">
 					Our medical practice.
 				</p>
 			</a>
@@ -237,7 +237,7 @@ const dates = new Intl.DateTimeFormat("pl-PL", {
 				<section
 					id="upcoming"
 					aria-labelledby="upcoming-heading"
-					class="border-t border-dashed border-textColor/20 pt-3"
+					class="border-t border-dashed border-divider pt-3"
 				>
 					<div class="mb-2 flex items-center gap-2">
 						<svg
@@ -271,11 +271,11 @@ const dates = new Intl.DateTimeFormat("pl-PL", {
 									href={event.url}
 									target="_blank"
 									rel="noopener noreferrer"
-									class="border-textColor/10 hover:border-link/40 hover:bg-link/5 group flex items-start gap-3 rounded-lg border bg-bgColor p-3 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-link motion-reduce:transition-none"
+									class="border-divider group flex items-start gap-3 rounded-lg border bg-page p-3 transition-colors duration-200 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-link motion-reduce:transition-none"
 								>
 									<div class="flex min-w-0 flex-1 flex-col gap-1">
 										<div class="flex items-baseline gap-2">
-											<span class="tabular-nums shrink-0 text-[11px] font-medium text-textColor opacity-50 sm:text-xs">
+											<span class="tabular-nums shrink-0 text-[11px] font-medium text-body opacity-50 sm:text-xs">
 												{dates.formatRange(
 													new Date(event.dateFrom),
 													new Date(event.dateTo)
@@ -285,7 +285,7 @@ const dates = new Intl.DateTimeFormat("pl-PL", {
 												{event.name}
 											</span>
 										</div>
-										<span class="line-clamp-2 text-xs text-textColor opacity-60">
+										<span class="line-clamp-2 text-xs text-body opacity-60">
 											{event.talkTitle}
 										</span>
 									</div>
@@ -312,7 +312,7 @@ const dates = new Intl.DateTimeFormat("pl-PL", {
 		}
 
 		<!-- Divider -->
-		<hr class="border-dashed border-textColor opacity-20" />
+		<hr class="border-dashed border-body opacity-20" />
 
 		<!-- Social links -->
 		<section aria-label="Social links">
