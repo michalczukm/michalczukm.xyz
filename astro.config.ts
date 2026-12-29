@@ -1,4 +1,5 @@
 import { defineConfig } from "astro/config";
+import tailwindcss from "@tailwindcss/vite";
 import sitemap from "@astrojs/sitemap";
 
 export default defineConfig({
@@ -8,6 +9,7 @@ export default defineConfig({
 			filter: (page) => !page.includes("/assets"),
 		}),
 	],
+	vite: { plugins: [tailwindcss()] },
 	prefetch: true,
 	compressHTML: true,
 });

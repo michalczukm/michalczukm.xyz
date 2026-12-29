@@ -99,6 +99,21 @@ test("both speaker bios are inline", async ({ page }) => {
 	}
 });
 
+test("manual dark mode overrides a light browser preference after reload", async ({ page }) => {
+	await page.emulateMedia({ colorScheme: "light" });
+	await openPage(page, pages.home);
+	const toggle = page.getByRole("button", { name: "Toggle Dark Mode" });
+	await expect(toggle).toHaveAttribute("aria-pressed", "false");
+	const lightButton = await toggle.evaluate((button) => getComputedStyle(button).backgroundColor);
+	const lightPage = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+
+	await toggle.click();
+	await page.reload();
+	await expect(toggle).toHaveAttribute("aria-pressed", "true");
+	await expect(toggle).not.toHaveCSS("background-color", lightButton);
+	await expect(page.locator("body")).not.toHaveCSS("background-color", lightPage);
+});
+
 test("mobile navigation follows the toggle and Escape restores focus", async ({ page }) => {
 	await page.setViewportSize(viewports.mobile);
 	await openPage(page, pages.home);

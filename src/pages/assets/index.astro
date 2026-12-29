@@ -57,7 +57,7 @@ const assets = await Promise.all(
 						<li>
 							<a
 								href={asset.href}
-								class="border-textColor/10 hover:border-link/40 hover:bg-link/5 group flex items-center gap-4 rounded-lg border bg-bgColor p-4 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-link motion-reduce:transition-none"
+								class="border-divider group flex items-center gap-4 rounded-lg border bg-page p-4 transition-colors duration-200 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-link motion-reduce:transition-none"
 							>
 								<img
 									src={asset.preview}
@@ -66,11 +66,11 @@ const assets = await Promise.all(
 									alt=""
 									loading="lazy"
 									decoding="async"
-									class="bg-textColor/5 h-12 w-12 shrink-0 rounded-md object-contain"
+									class="h-12 w-12 shrink-0 rounded-md object-contain"
 								/>
 								<div class="flex min-w-0 flex-col gap-0.5">
 									<span class="cactus-link truncate font-medium">{asset.name}</span>
-									<span class="text-xs text-textColor opacity-60">
+									<span class="text-xs text-body opacity-60">
 										{asset.extension.slice(1).toUpperCase()} &middot; {formatBytes(asset.size)}
 									</span>
 								</div>
