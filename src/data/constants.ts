@@ -6,11 +6,11 @@ type MenuItem = {
 export const MENU_LINKS: MenuItem[] = [
 	{
 		title: "Talks",
-		path: "/talks",
+		path: "/talks/",
 	},
 	{
 		title: "Past Projects",
-		path: "/projects",
+		path: "/projects/",
 	},
 ];
 

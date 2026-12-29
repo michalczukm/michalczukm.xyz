@@ -1,5 +1,6 @@
 ---
 import PageLayout from "@/layouts/Base";
+import { SOCIAL_LINKS } from "@/data/constants";
 import { VIDEOS } from "@/data/talks";
 
 const videosByYear = Object.groupBy(VIDEOS, (video) => video.year);
@@ -271,7 +272,7 @@ const otherProjects = [
       <p class="text-sm text-textColor/80">
         Interested in having me speak at your event? I love sharing knowledge about software development,
         teams, TypeScript, and modern web technologies.
-        <a href="mailto:michal@michalczukm.xyz" class="cactus-link font-medium">Get in touch!</a>
+        <a href={`mailto:${SOCIAL_LINKS.email}`} class="cactus-link font-medium">Get in touch!</a>
       </p>
     </div>
   </section>
